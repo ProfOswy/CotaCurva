@@ -111,7 +111,7 @@ input[type=text]:focus{outline:2px solid var(--accent); outline-offset:-1px; bor
 .pvtx-wrap{background:transparent;border:0}
 .pvtx{display:block;width:12px;height:12px;margin:2px;border-radius:50%;background:#e0a24a;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.55);cursor:move}
 .pvtx.last{background:#16a97c}
-.apoie{padding:0 20px 20px}
+.apoie{padding:0 20px 20px;text-align:center}
 .btn.pix{background:#00a868;color:#fff;text-decoration:none;display:inline-flex;gap:6px;width:auto;padding:6px 12px;font-size:11.5px;font-weight:600;border-radius:6px}
 .btn.pix:hover{background:#008f59}
 .btn.contato{display:block;width:100%;margin-top:8px;background:var(--panel-3);color:var(--text);font-size:11.5px;font-weight:600;padding:7px 12px;border-radius:6px;border:1px solid var(--hair-strong)}
@@ -124,7 +124,27 @@ input[type=text]:focus{outline:2px solid var(--accent); outline-offset:-1px; bor
 .pixcard p{margin:4px 0;color:var(--muted);font-size:12.5px}
 .pixqr{width:208px;height:208px;background:#fff;border-radius:10px;padding:8px;margin:12px auto;display:block}
 .pixname{font-weight:600;color:var(--text)!important;margin-top:10px!important}
+.pixcard a{color:#5aa0ea;font-weight:600;text-decoration:underline}
+.pixcard a:hover{color:#8ec2f3}
 .pixx{position:absolute;top:8px;right:12px;background:none;border:0;color:var(--muted);font-size:18px;cursor:pointer;line-height:1}
+.helpmodal{position:fixed;inset:0;z-index:1300;background:rgba(6,14,26,.86);display:flex;align-items:center;justify-content:center;padding:22px}
+.helpmodal.hide{display:none}
+.helpcard{background:#0f1f33;border:1px solid var(--hair-strong);border-radius:14px;max-width:880px;width:100%;max-height:90vh;display:flex;flex-direction:column;position:relative;box-shadow:0 24px 70px rgba(0,0,0,.65);text-align:left}
+.helphead{padding:18px 22px 15px;border-bottom:1px solid var(--hair)}
+.helphead h3{margin:0 0 5px;color:var(--text);font-size:19px}
+.helphead p{margin:0;color:var(--muted);font-size:12.5px;line-height:1.55;max-width:720px}
+.helpbody{padding:6px 22px 20px;overflow:auto}
+.hstep{display:flex;gap:15px;align-items:flex-start;padding:14px 0;border-bottom:1px solid var(--hair)}
+.hstep:last-child{border-bottom:0}
+.hnum{flex:0 0 30px;height:30px;border-radius:8px;background:var(--accent);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:13px}
+.hfig{flex:0 0 150px}
+.hfig svg{width:150px;height:96px;border:1px solid var(--hair);border-radius:8px;display:block}
+.htxt{flex:1;min-width:0}
+.htxt > b{color:var(--text);font-size:14px;display:block;margin-bottom:4px}
+.htxt span{color:var(--muted);font-size:12.5px;line-height:1.55}
+.htxt span b{color:var(--text);font-weight:600}
+.helpx{position:absolute;top:12px;right:14px;background:none;border:0;color:var(--muted);font-size:22px;cursor:pointer;line-height:1}
+@media(max-width:640px){.hfig{display:none}}
 .eopt{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--text);margin:7px 0}
 .eopt input{width:auto}
 .swrow{display:flex;gap:10px;margin-top:4px}
@@ -178,6 +198,13 @@ input[type=text]:focus{outline:2px solid var(--accent); outline-offset:-1px; bor
 .profexport{display:flex; gap:8px; padding:2px 4px 8px}
 .profhover{padding:0 4px 6px; font-family:"IBM Plex Mono",monospace; font-size:12px; font-weight:600; color:var(--amber); min-height:16px}
 .profexport .btn{width:auto; flex:1; padding:8px 10px; font-size:12px}
+.pgreide{padding:4px 4px 2px}
+.pgchk{display:flex; align-items:center; gap:7px; font-size:12px; color:var(--text); cursor:pointer}
+.pgchk input{width:auto; margin:0}
+.pgctl{display:flex; gap:6px; margin-top:7px; flex-wrap:wrap}
+.pgctl.hide{display:none}
+.pgctl select{flex:1; min-width:150px; font-size:12px; padding:6px 8px}
+.pgctl input{width:96px; font-size:12px; padding:6px 8px}
 .clearctl{margin-top:10px !important}
 .clearctl a{display:block; background:var(--amber); color:#241704; font-size:13px; font-weight:700; padding:9px 13px; border-radius:8px; white-space:nowrap; box-shadow:0 2px 10px rgba(0,0,0,.4); text-decoration:none}
 .clearctl a:hover{background:#e6b35c}
@@ -193,6 +220,10 @@ input[type=text]:focus{outline:2px solid var(--accent); outline-offset:-1px; bor
     <div class="head">
       <h1><span class="tick">◭</span> CotaCurva</h1>
       <p>Gere curvas de nível a partir de dados de satélite (por área) ou de pontos levantados em campo (UTM + cota). Trace perfis de elevação e calcule terraplanagem (corte e aterro).</p>
+    </div>
+
+    <div class="sec">
+      <button id="helpBtn" class="btn select" style="display:flex;align-items:center;justify-content:center;gap:8px;font-weight:600">Como usar</button>
     </div>
 
     <div class="sec" style="position:relative">
@@ -302,7 +333,7 @@ input[type=text]:focus{outline:2px solid var(--accent); outline-offset:-1px; bor
       <div class="terrainfo">
         <b>Passo a passo</b>
         <ol>
-          <li><b>Gere o relevo primeiro:</b> na aba <b>Mapa / satélite</b> selecione a área e clique em <b>Gerar curvas</b> (ou use o <b>Perfil de elevação</b>). Sem esse passo a terraplanagem não tem dados de terreno.</li>
+          <li><b>Gere o relevo primeiro:</b> na aba <b>Mapa / satélite</b> selecione a área e clique em <b>Gerar curvas</b>. Sem esse passo a terraplanagem não tem dados de terreno.</li>
           <li>Escolha o <b>critério</b> (cota de equilíbrio, cota fixa ou declividade) — ou crie <b>plataformas</b> para níveis diferentes.</li>
           <li>Clique em <b>Calcular corte / aterro</b>.</li>
           <li>Exporte em DXF, PNG, PDF, relatório ou planilha.</li>
@@ -368,7 +399,7 @@ input[type=text]:focus{outline:2px solid var(--accent); outline-offset:-1px; bor
     <div class="sec curveflow">
       <div class="lbl">Perfil de elevação <span class="step">07</span></div>
       <button id="profBtn" class="btn select">Traçar perfil</button>
-      <span class="hint" style="margin-top:8px;display:block">Clique os pontos no mapa — pode encadear vários trechos (retas). Duplo-clique encerra.</span>
+      <span class="hint" style="margin-top:8px;display:block">Clique os pontos no mapa — pode encadear vários trechos (retas). No painel do perfil, ligue o <b>Greide de projeto</b> para calcular corte e aterro da seção.</span>
     </div>
 
     <!-- ===== ABA TERRAPLANAGEM (após o perfil) ===== -->
@@ -439,7 +470,21 @@ input[type=text]:focus{outline:2px solid var(--accent); outline-offset:-1px; bor
     <div id="map"></div>
     <div id="profilePanel" class="profpanel hide">
       <div class="profhead"><span>Perfil de elevação — corte do terreno</span><button id="profClose" title="Fechar">✕</button></div>
-      <div id="profBody"><div id="profChart"></div><div id="profStats" class="profstats"></div><div id="profHover" class="profhover"></div>
+      <div id="profBody">
+        <div id="profGreide" class="pgreide">
+          <label class="pgchk"><input type="checkbox" id="greideChk"> Greide de projeto — calcular corte / aterro</label>
+          <div id="greideCtl" class="pgctl hide">
+            <select id="greideMode">
+              <option value="eq">Equilíbrio (corte ≈ aterro)</option>
+              <option value="cota">Cota fixa</option>
+              <option value="decliv">Declividade</option>
+              <option value="extremos">Unir extremos (A→B)</option>
+            </select>
+            <input id="greideCota" class="num" type="number" step="0.5" placeholder="cota (m)" style="display:none">
+            <input id="greideDecl" class="num" type="number" step="0.5" placeholder="decliv. (%)" style="display:none">
+          </div>
+        </div>
+        <div id="profChart"></div><div id="profStats" class="profstats"></div><div id="profHover" class="profhover"></div>
         <div id="profExport" class="profexport hide">
           <button id="profPngBtn" class="btn ghost">Imagem do perfil (PNG)</button>
           <button id="profPdfBtn" class="btn ghost">PDF do perfil</button>
@@ -1233,6 +1278,7 @@ document.getElementById('pdfBtn').addEventListener('click',async()=>{
 
 /* ---------- perfil de elevação (corte) ---------- */
 let profiling=false, profPts=[], profLine=null, profMarkers=null, lastProfile=null, profCursorMarker=null, profGeom=null, profRunToken=0;
+let greideOn=false, greideMode='eq', greideCota=NaN, greideDecl=NaN;
 const profBtn=document.getElementById('profBtn'), profHint=document.getElementById('profHint'), profPanel=document.getElementById('profilePanel');
 function clearProf(){ if(profLine){map.removeLayer(profLine);profLine=null;} if(profMarkers){map.removeLayer(profMarkers);profMarkers=null;} if(profCursorMarker){map.removeLayer(profCursorMarker);profCursorMarker=null;} profPts=[]; hideProfileCursor(); }
 function armProfile(on){
@@ -1260,6 +1306,32 @@ function redrawProfVerts(){ if(profMarkers) map.removeLayer(profMarkers);
     grp.addLayer(mk); });
   grp.addTo(map); profMarkers=grp; }
 function redrawProfLine(){ if(profLine) map.removeLayer(profLine); profLine = profPts.length>=2 ? L.polyline(profPts,{color:'#e0a24a',weight:3,interactive:false}).addTo(map) : null; }
+/* ---- greide de projeto no perfil (corte/aterro da seção) ---- */
+function balancedCota(dist,zs){ let num=0,den=0; for(let i=1;i<dist.length;i++){ const dl=dist[i]-dist[i-1], zm=(zs[i]+zs[i-1])/2; num+=zm*dl; den+=dl; } return den?num/den:(zs[0]||0); }
+function computeGreide(dist,zs,total){
+  if(greideMode==='extremos'){ const z0=zs[0], z1=zs[zs.length-1]; return dist.map(d=>z0+(z1-z0)*(total>0?d/total:0)); }
+  if(greideMode==='decliv'){ const i=(!isNaN(greideDecl))?greideDecl:0;
+    const z0=(!isNaN(greideCota))?greideCota:(balancedCota(dist,zs)-i/100*(total/2));
+    return dist.map(d=>z0+i/100*d); }
+  const C=(greideMode==='cota'&&!isNaN(greideCota))?greideCota:balancedCota(dist,zs);
+  return dist.map(()=>C);
+}
+function redrawProfile(){ if(!lastProfile) return; const {dist,zs,total,pathLL,vdist}=lastProfile;
+  let dzs=null;
+  if(greideOn) dzs=computeGreide(dist,zs,total);
+  else if(terraDesignActive && terraDesignEval && pathLL) dzs=pathLL.map(p=>terraDesignEval(p[1],p[0]));
+  renderProfile(dist,zs,total,dzs,pathLL,vdist);
+}
+(function(){ const chk=document.getElementById('greideChk'), ctl=document.getElementById('greideCtl'),
+    md=document.getElementById('greideMode'), ct=document.getElementById('greideCota'), dc=document.getElementById('greideDecl');
+  if(!chk) return;
+  function syncInputs(){ const m=md.value; ct.style.display=(m==='cota'||m==='decliv')?'':'none'; dc.style.display=(m==='decliv')?'':'none'; }
+  function readVals(){ greideMode=md.value; greideCota=parseFloat(ct.value); greideDecl=parseFloat(dc.value); }
+  chk.addEventListener('change',()=>{ greideOn=chk.checked; ctl.classList.toggle('hide',!greideOn); readVals(); redrawProfile(); });
+  md.addEventListener('change',()=>{ syncInputs(); readVals(); if(greideOn) redrawProfile(); });
+  [ct,dc].forEach(el=>el.addEventListener('input',()=>{ readVals(); if(greideOn) redrawProfile(); }));
+  syncInputs();
+})();
 map.on('click',e=>{
   if(!profiling) return;
   profPts.push(e.latlng); redrawProfLine();
@@ -1327,7 +1399,8 @@ async function runProfile(){
   if(total<1){ document.getElementById('profChart').innerHTML='<div style="padding:22px;color:#e46a63;font-size:12px">Trecho muito curto — afaste os pontos.</div>'; return; }
   const zs=res.values.map((v,i)=>v==null?(i>0?res.values[i-1]:0):v);
   let dzs=null;
-  if(terraDesignActive && terraDesignEval){ dzs=pts.map(p=>terraDesignEval(p[1],p[0])); }
+  if(greideOn){ dzs=computeGreide(dist,zs,total); }
+  else if(terraDesignActive && terraDesignEval){ dzs=pts.map(p=>terraDesignEval(p[1],p[0])); }
   const vdist=[0]; for(let si=0;si<verts.length-1;si++) vdist.push(vdist[vdist.length-1]+map.distance(verts[si],verts[si+1]));
   renderProfile(dist,zs,total,dzs,pts,vdist);
 }
@@ -1365,9 +1438,11 @@ function renderProfile(dist,zs,total,dzs,pathLL,vdist){
     `<span>Desnível A→B<b class="num">${dz>=0?'+':''}${dz.toFixed(1)} m</b></span>`+
     `<span>Declividade média<b class="num">${slope.toFixed(1)} %</b></span>`;
   if(dzs){ let ca=0,fa=0; for(let i=1;i<dist.length;i++){ const dl=dist[i]-dist[i-1], dm=((zs[i]-dzs[i])+(zs[i-1]-dzs[i-1]))/2; if(dm>0) ca+=dm*dl; else fa+=-dm*dl; }
+    if(greideOn){ const gi=total>0?(dzs[dzs.length-1]-dzs[0])/total*100:0;
+      stats+=`<span>Greide<b class="num">${dzs[0].toFixed(1)}→${dzs[dzs.length-1].toFixed(1)} m · ${gi>=0?'+':''}${gi.toFixed(1)} %</b></span>`; }
     stats+=`<span>Corte (seção)<b class="num">${ca.toFixed(0)} m²</b></span><span>Aterro (seção)<b class="num">${fa.toFixed(0)} m²</b></span>`; }
   document.getElementById('profStats').innerHTML=stats;
-  lastProfile={dist,zs,total,dzs,pathLL};
+  lastProfile={dist,zs,total,dzs,pathLL,vdist};
   document.getElementById('profExport').classList.remove('hide');
   document.getElementById('profPngBtn').disabled=false; document.getElementById('profPdfBtn').disabled=false;
 }
@@ -1859,7 +1934,12 @@ onReady(function(){ const pb=document.getElementById('pixBtn'), pm=document.getE
         const body='Assunto: '+data.tipo+'\nNome: '+data.nome+'\nE-mail: '+data.email+'\n\n'+data.mensagem;
         window.location.href='mailto:'+(valid?CONTACT_EMAIL:'')+'?subject='+encodeURIComponent('CotaCurva — '+data.tipo)+'&body='+encodeURIComponent(body);
       } }); }
-  document.addEventListener('keydown',e=>{ if(e.key==='Escape'){ ['pixModal','mapExpModal','contatoModal'].forEach(id=>{ const m=document.getElementById(id); if(m) m.classList.add('hide'); }); } });
+  // como usar
+  const hb=document.getElementById('helpBtn'), hm=document.getElementById('helpModal'), hc=document.getElementById('helpClose');
+  if(hb&&hm){ hb.addEventListener('click',()=>hm.classList.remove('hide'));
+    if(hc) hc.addEventListener('click',()=>hm.classList.add('hide'));
+    hm.addEventListener('click',e=>{ if(e.target===hm) hm.classList.add('hide'); }); }
+  document.addEventListener('keydown',e=>{ if(e.key==='Escape'){ ['pixModal','mapExpModal','contatoModal','helpModal'].forEach(id=>{ const m=document.getElementById(id); if(m) m.classList.add('hide'); }); } });
 });
 </script>
 <div id="pixModal" class="pixmodal hide">
@@ -1905,7 +1985,8 @@ onReady(function(){ const pb=document.getElementById('pixBtn'), pm=document.getE
     <h3>Contato</h3>
     <p>Parcerias, sugestões, críticas e elogios são muito bem-vindos.</p>
     <p class="pixname" style="margin:8px 0 2px">📺 <a href="https://www.youtube.com/@ProfOswy" target="_blank" rel="noopener">youtube.com/@ProfOswy</a></p>
-    <p id="contatoEmailLine" class="pixname" style="margin:2px 0 8px"></p>
+    <p id="contatoEmailLine" class="pixname" style="margin:2px 0 2px"></p>
+    <p class="pixname" style="margin:2px 0 8px">🪐 <a href="https://profoswy.github.io/ProfOswy/" target="_blank" rel="noopener">Órbita do Conhecimento</a> <span style="color:var(--muted);font-weight:400">— todas as ferramentas</span></p>
     <div class="two" style="grid-template-columns:1fr 1fr">
       <div class="field"><label for="contatoNome">Nome</label><input type="text" id="contatoNome" placeholder="opcional"></div>
       <div class="field"><label for="contatoTipo">Assunto</label>
@@ -1918,6 +1999,104 @@ onReady(function(){ const pb=document.getElementById('pixBtn'), pm=document.getE
     <p id="contatoStatus" class="hint" style="margin-top:6px"></p>
   </div>
 </div>
+<div id="helpModal" class="helpmodal hide">
+  <div class="helpcard">
+    <button id="helpClose" class="helpx" title="Fechar">✕</button>
+    <div class="helphead">
+      <h3>◭ CotaCurva — como usar</h3>
+      <p>O CotaCurva gera <b>curvas de nível</b>, <b>perfis de elevação</b> e <b>cálculo de terraplanagem</b> (corte e aterro) a partir de dados de satélite (por área) ou de pontos levantados em campo (UTM + cota). Veja o passo a passo abaixo.</p>
+    </div>
+    <div class="helpbody">
+
+      <div class="hstep"><div class="hnum">1</div>
+        <div class="hfig"><svg viewBox="0 0 150 96" xmlns="http://www.w3.org/2000/svg">
+          <rect x="16" y="35" width="82" height="20" rx="10" fill="#16304e" stroke="#3a5d85"/>
+          <text x="25" y="48" fill="#9fb2c9" font-size="9" font-family="monospace">cidade, lat,lon</text>
+          <circle cx="110" cy="45" r="9" fill="none" stroke="#5aa0ea" stroke-width="3"/>
+          <line x1="116" y1="51" x2="127" y2="62" stroke="#5aa0ea" stroke-width="3" stroke-linecap="round"/>
+        </svg></div>
+        <div class="htxt"><b>Buscar o local</b><span>Digite um endereço, cidade ou coordenadas (lat, lon) e clique em <b>Ir</b>. O mapa vai até o ponto — ou navegue direto arrastando e dando zoom.</span></div>
+      </div>
+
+      <div class="hstep"><div class="hnum">2</div>
+        <div class="hfig"><svg viewBox="0 0 150 96" xmlns="http://www.w3.org/2000/svg">
+          <rect x="8" y="8" width="134" height="80" rx="6" fill="#0e2136"/>
+          <polygon points="40,24 112,30 120,64 56,74 32,50" fill="rgba(50,119,192,.25)" stroke="#5aa0ea" stroke-width="2"/>
+          <g fill="#5aa0ea"><circle cx="40" cy="24" r="3.2"/><circle cx="112" cy="30" r="3.2"/><circle cx="120" cy="64" r="3.2"/><circle cx="56" cy="74" r="3.2"/><circle cx="32" cy="50" r="3.2"/></g>
+        </svg></div>
+        <div class="htxt"><b>Marcar a área</b><span>Na aba <b>Mapa / satélite</b> clique em <b>Selecionar área</b> e marque os vértices do terreno. Duplo-clique (ou clicar no 1º ponto) fecha o polígono.</span></div>
+      </div>
+
+      <div class="hstep"><div class="hnum">3</div>
+        <div class="hfig"><svg viewBox="0 0 150 96" xmlns="http://www.w3.org/2000/svg">
+          <g transform="translate(75,30)">
+            <polygon points="0,-13 32,5 0,23 -32,5" fill="#2f6fb0"/>
+            <polygon points="0,1 32,19 0,37 -32,19" fill="#3277c0" opacity=".8"/>
+            <polygon points="0,15 32,33 0,51 -32,33" fill="#5aa0ea" opacity=".6"/>
+          </g>
+        </svg></div>
+        <div class="htxt"><b>Escolher a fonte do relevo</b><span>Selecione a base (satélite Esri, ruas, histórico <b>Wayback</b>) e a fonte de elevação: AWS Terrain (~30 m), Copernicus (~90 m) ou Open-Elevation.</span></div>
+      </div>
+
+      <div class="hstep"><div class="hnum">4</div>
+        <div class="hfig"><svg viewBox="0 0 150 96" xmlns="http://www.w3.org/2000/svg">
+          <rect x="8" y="8" width="134" height="80" rx="6" fill="#0e2136"/>
+          <g fill="none" stroke="#5aa0ea" stroke-width="1.6">
+            <path d="M18,78 Q75,62 132,78"/><path d="M26,69 Q75,49 124,69"/>
+            <path d="M36,60 Q75,37 114,60"/><path d="M50,51 Q75,30 100,51"/>
+            <ellipse cx="75" cy="40" rx="13" ry="7"/>
+          </g>
+        </svg></div>
+        <div class="htxt"><b>Gerar as curvas de nível</b><span>Defina a <b>equidistância</b> e clique em <b>Gerar curvas</b>. As curvas aparecem sobre o mapa, com rótulos de cota, e liberam a terraplanagem.</span></div>
+      </div>
+
+      <div class="hstep"><div class="hnum">5</div>
+        <div class="hfig"><svg viewBox="0 0 150 96" xmlns="http://www.w3.org/2000/svg">
+          <rect x="24" y="16" width="102" height="64" rx="5" fill="#0e2136" stroke="#3a5d85"/>
+          <line x1="24" y1="32" x2="126" y2="32" stroke="#3a5d85"/>
+          <line x1="58" y1="16" x2="58" y2="80" stroke="#3a5d85"/><line x1="92" y1="16" x2="92" y2="80" stroke="#3a5d85"/>
+          <g fill="#9fb2c9" font-size="8" font-family="monospace"><text x="34" y="28">E</text><text x="70" y="28">N</text><text x="99" y="28">cota</text>
+          <text x="30" y="46">…</text><text x="66" y="46">…</text><text x="100" y="46">…</text>
+          <text x="30" y="60">…</text><text x="66" y="60">…</text><text x="100" y="60">…</text></g>
+        </svg></div>
+        <div class="htxt"><b>Pontos de campo (opcional)</b><span>Tem levantamento próprio? Cole os pontos em <b>UTM (E, N, cota)</b> para gerar as curvas a partir deles, sem depender do satélite.</span></div>
+      </div>
+
+      <div class="hstep"><div class="hnum">6</div>
+        <div class="hfig"><svg viewBox="0 0 150 96" xmlns="http://www.w3.org/2000/svg">
+          <rect x="8" y="8" width="134" height="80" rx="6" fill="#0e2136"/>
+          <polyline points="16,70 40,54 64,60 88,40 112,48 134,30" fill="none" stroke="#e0a24a" stroke-width="2.2"/>
+          <line x1="16" y1="60" x2="134" y2="44" stroke="#7a5cc0" stroke-width="2" stroke-dasharray="5 3"/>
+          <g stroke-width="1.2"><line x1="40" y1="54" x2="40" y2="57.3" stroke="#2c6fbf"/><line x1="88" y1="40" x2="88" y2="50.6" stroke="#c0392b"/><line x1="112" y1="48" x2="112" y2="52.1" stroke="#c0392b"/></g>
+        </svg></div>
+        <div class="htxt"><b>Perfil de elevação + greide</b><span>Clique em <b>Traçar perfil</b> e marque 2 pontos (encadeie trechos clicando na última bolinha). No painel, ligue o <b>Greide de projeto</b> para ver corte (vermelho) e aterro (azul) ao longo da seção.</span></div>
+      </div>
+
+      <div class="hstep"><div class="hnum">7</div>
+        <div class="hfig"><svg viewBox="0 0 150 96" xmlns="http://www.w3.org/2000/svg">
+          <rect x="10" y="10" width="130" height="76" rx="6" fill="#0e2136"/>
+          <rect x="22" y="20" width="50" height="56" fill="rgba(192,57,43,.5)"/>
+          <rect x="78" y="20" width="50" height="56" fill="rgba(44,111,191,.5)"/>
+          <g fill="#e7eef6" font-size="9" font-family="sans-serif" text-anchor="middle"><text x="47" y="52">corte</text><text x="103" y="52">aterro</text></g>
+        </svg></div>
+        <div class="htxt"><b>Terraplanagem</b><span>Na aba <b>Terraplanagem</b> escolha o critério (cota de equilíbrio, cota fixa ou declividade) ou crie <b>plataformas</b>. Calcula corte, aterro, empolamento e fator de compactação.</span></div>
+      </div>
+
+      <div class="hstep"><div class="hnum">8</div>
+        <div class="hfig"><svg viewBox="0 0 150 96" xmlns="http://www.w3.org/2000/svg">
+          <g stroke="#5aa0ea" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="75" y1="22" x2="75" y2="54"/><polyline points="62,42 75,55 88,42"/>
+            <line x1="50" y1="68" x2="100" y2="68"/>
+          </g>
+          <text x="75" y="88" fill="#9fb2c9" font-size="8.5" font-family="monospace" text-anchor="middle">DXF · KML · PDF · XLSX</text>
+        </svg></div>
+        <div class="htxt"><b>Exportar</b><span>Baixe em <b>DXF</b> (CAD), <b>KML</b> (Google Earth), imagem/<b>PDF</b> com norte e escala, <b>relatório PDF</b> e <b>planilha XLSX</b>.</span></div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
 <!-- GoatCounter (acessos) -->
 <script>window.goatcounter = { path: 'cotacurva' };</script>
 <script data-goatcounter="https://profoswy.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
